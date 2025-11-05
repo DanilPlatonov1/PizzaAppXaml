@@ -1,0 +1,42 @@
+﻿<Window x:Class="PizzaApp.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Пиццерия" Height="600" Width="800">
+    <DockPanel>
+        <!-- Header -->
+        <Border DockPanel.Dock="Top" Background="Orange" Padding="10">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Пиццерия &quot;Пицца-Пицца&quot;" FontSize="24" FontWeight="Bold" Foreground="White"/>
+            </StackPanel>
+        </Border>
+        <!-- Footer -->
+        <Border DockPanel.Dock="Bottom" Background="Gray" Padding="5">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Контакты: +7 999 999 99 99 | Мы в Соцсетях: VK, Telegram" Foreground="White"/>
+            </StackPanel>
+        </Border>
+        <!-- Sidebar -->
+        <StackPanel DockPanel.Dock="Left" Background="LightGray" Width="200" Margin="10">
+            <TextBlock Text="Категории" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+            <Button Content="Классическая" Margin="0,0,0,5"/>
+            <Button Content="Вегетарианская" Margin="0,0,0,5"/>
+            <Button Content="Премиум" Margin="0,0,0,5"/>
+        </StackPanel>
+        <!-- Main Content -->
+        <ScrollViewer>
+            <WrapPanel Margin="10" Orientation="Horizontal" ItemWidth="150" ItemHeight="200">
+                <Border BorderBrush="Black" BorderThickness="1" Margin="5">
+                    <StackPanel>
+                        <Image Source="Images/Pizza1.jpg" Height="100"/>
+                        <TextBlock Text="Маргарита" FontWeight="Bold" Margin="5"/>
+                        <TextBlock Text="Томат, сыр, базилик" Margin="5"/>
+                    </StackPanel>
+                </Border>
+                <Border BorderBrush="Black" BorderThickness="1" Margin="5">
+                    <StackPanel>
+                        <Image Source="Images/Pizza3.jpg" Height="100"/>
+                        <TextBlock Text="Пепперони" FontWeight="Bold" Margin="5"/>
+                        <TextBlock Text="Пепперони, сыр, томат" Margin="5"/>
+                    </StackPanel>
+                </Border>
+            </WrapPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>
