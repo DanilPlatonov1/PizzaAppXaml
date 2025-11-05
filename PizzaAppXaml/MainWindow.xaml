@@ -5,40 +5,77 @@
         Background="#FFF8F0E0">
 
     <Window.Resources>
-        <!-- Цвета -->
-        <SolidColorBrush x:Key="HeaderBrush" Color="#FFFA7F00"/>
+        <LinearGradientBrush x:Key="HeaderBrush" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#FFFFB76D" Offset="0"/>
+            <GradientStop Color="#FFFF8100" Offset="1"/>
+        </LinearGradientBrush>
+
         <SolidColorBrush x:Key="FooterBrush" Color="#FF505050"/>
         <SolidColorBrush x:Key="OrderButtonBrush" Color="#FFFA7F00"/>
-        <SolidColorBrush x:Key="CategoryButtonBrush" Color="#FFFFE0B2"/>
         <SolidColorBrush x:Key="OrderButtonForeground" Color="White"/>
+        <SolidColorBrush x:Key="CategoryBrushClassic" Color="#FFFFC56E"/>
+        <SolidColorBrush x:Key="CategoryBrushVeg" Color="#FF95EC98"/>
+        <SolidColorBrush x:Key="CategoryBrushPremium" Color="#FFFF939E"/>
+        <SolidColorBrush x:Key="Background" Color="#FFEDE4D2"/>
 
-        <SolidColorBrush x:Key="CategoryButtonBrushClassic" Color="#FFFFE0B2"/>
-        <SolidColorBrush x:Key="CategoryButtonBrushVeg" Color="#FFC8E6C9"/>
-        <SolidColorBrush x:Key="CategoryButtonBrushPremium" Color="#FFFFCDD2"/>
-
-
-        <!-- Стиль кнопок категорий -->
         <Style x:Key="CategoryButtonStyle" TargetType="Button">
-            <Setter Property="Margin" Value="10,5"/>
-            <Setter Property="Background" Value="{StaticResource CategoryButtonBrush}"/>
+            <Setter Property="Margin" Value="10,6"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="{StaticResource CategoryBrushClassic}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="15">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background">
+                                    <Setter.Value>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Color="#FFFFD54F" Offset="0"/>
+                                            <GradientStop Color="#FFFFB74D" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
 
-        <!-- Стиль кнопок заказа -->
         <Style x:Key="OrderButtonStyle" TargetType="Button">
             <Setter Property="Margin" Value="5"/>
-            <Setter Property="Background" Value="{StaticResource OrderButtonBrush}"/>
             <Setter Property="Foreground" Value="{StaticResource OrderButtonForeground}"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#FFFFBB74" Offset="0"/>
+                        <GradientStop Color="#FFFF8100" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
         </Style>
 
-        <!-- Тень для карточек -->
         <DropShadowEffect x:Key="CardShadow" BlurRadius="5" ShadowDepth="2" Direction="320" Color="Gray"/>
     </Window.Resources>
-    
+
     <DockPanel>
         <!-- Header -->
         <Border DockPanel.Dock="Top" Background="{StaticResource HeaderBrush}" Padding="15">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                <TextBlock Text="Пиццерия &quot;Пицца-Пицца&quot;" FontSize="26" FontWeight="Bold" Foreground="White"/>
+                <TextBlock Text="🍕 Пиццерия Пицца-Пицца" FontSize="26" FontWeight="Bold" Foreground="White"/>
             </StackPanel>
         </Border>
 
@@ -50,37 +87,43 @@
         </Border>
 
         <!-- Sidebar -->
-        <StackPanel DockPanel.Dock="Left" Background="#FFF0F0F0" Width="220" Margin="5">
-            <TextBlock Text="Категории" FontSize="18" FontWeight="Bold" Margin="10"/>
-            <Button Content="Классическая" Style="{StaticResource CategoryButtonStyle}" Background="{StaticResource CategoryButtonBrushClassic}"/>
-            <Button Content="Вегетарианская" Style="{StaticResource CategoryButtonStyle}" Background="{StaticResource CategoryButtonBrushVeg}"/>
-            <Button Content="Премиум" Style="{StaticResource CategoryButtonStyle}" Background="{StaticResource CategoryButtonBrushPremium}"/>
-        </StackPanel>
+        <Border DockPanel.Dock="Left" Margin="5" CornerRadius="8" Background="{StaticResource Background}" 
+        Effect="{StaticResource CardShadow}">
+            <StackPanel>
+                <TextBlock Text="Категории" FontSize="22" FontWeight="Bold" Margin="20"/>
+                <Button Content="Классическая" Style="{StaticResource CategoryButtonStyle}" Background="{StaticResource CategoryBrushClassic}"/>
+                <Button Content="Вегетарианская" Style="{StaticResource CategoryButtonStyle}" Background="{StaticResource CategoryBrushVeg}"/>
+                <Button Content="Премиум" Style="{StaticResource CategoryButtonStyle}" Background="{StaticResource CategoryBrushPremium}"/>
+            </StackPanel>
+        </Border>
 
         <!-- Main Content -->
         <ScrollViewer>
             <WrapPanel Margin="10" Orientation="Horizontal" ItemWidth="160" ItemHeight="220">
 
-                <!-- Карточка пиццы с декораторами -->
-                <Border BorderBrush="#FFBDBDBD" BorderThickness="1" CornerRadius="10" Margin="5" Background="White" >
+                <Border BorderBrush="#FFBDBDBD" BorderThickness="1" CornerRadius="10" Margin="5" Background="White"
+                        Effect="{StaticResource CardShadow}">
                     <StackPanel>
-                        <Image Source="Images/Pizza2.jpg" Height="100" Margin="5" Stretch="UniformToFill"/>
+                        <Border CornerRadius="10" BorderThickness="0">
+                            <Image Source="Images/Pizza1.jpg" Height="100" Margin="5" Stretch="UniformToFill"/>
+                        </Border>
                         <TextBlock Text="Маргарита" FontWeight="Bold" FontSize="14" Margin="5,2,5,0"/>
                         <TextBlock Text="Томат, сыр, базилик" FontSize="12" Margin="5,0,5,5" Foreground="Gray"/>
-                        <Button Content="Заказать" Margin="5" Background="#FFFA7F00" Foreground="White"/>
+                        <Button Content="Заказать" Style="{StaticResource OrderButtonStyle}"/>
                     </StackPanel>
                 </Border>
 
-                <Border BorderBrush="#FFBDBDBD" BorderThickness="1" CornerRadius="10" Margin="5" Background="White" >
+                <Border BorderBrush="#FFBDBDBD" BorderThickness="1" CornerRadius="10" Margin="5" Background="White"
+                        Effect="{StaticResource CardShadow}">
                     <StackPanel>
-                        <Image Source="Images/Pizza2.jpg" Height="100" Margin="5" Stretch="UniformToFill"/>
+                        <Border CornerRadius="10" BorderThickness="0">
+                            <Image Source="Images/Pizza2.jpg" Height="100" Margin="5" Stretch="UniformToFill"/>
+                        </Border>
                         <TextBlock Text="Пепперони" FontWeight="Bold" FontSize="14" Margin="5,2,5,0"/>
                         <TextBlock Text="Пепперони, сыр, томат" FontSize="12" Margin="5,0,5,5" Foreground="Gray"/>
-                        <Button Content="Заказать" Margin="5" Background="#FFFA7F00" Foreground="White"/>
+                        <Button Content="Заказать" Style="{StaticResource OrderButtonStyle}"/>
                     </StackPanel>
                 </Border>
-
-                <!-- Можно добавить больше карточек аналогично -->
 
             </WrapPanel>
         </ScrollViewer>
